@@ -1,3 +1,7 @@
+## 1.4.1
+
+- Add Swift Package Manager support for iOS (WindowsAzureMessaging via Azure/azure-notificationhubs-ios)
+
 ## 1.4.0
 
 - Add ability to initialize the hub connection during runtime
