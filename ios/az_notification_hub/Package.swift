@@ -12,15 +12,20 @@ let package = Package(
         .library(name: "az-notification-hub", targets: ["az_notification_hub"])
     ],
     dependencies: [
-        .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/Azure/azure-notificationhubs-ios", from: "3.1.0")
+        .package(name: "FlutterFramework", path: "../FlutterFramework")
     ],
     targets: [
+        // Azure's SPM source package is broken on Xcode 16 (missing ANHAsync.h).
+        // Use the official prebuilt xcframework instead.
+        .binaryTarget(
+            name: "WindowsAzureMessaging",
+            path: "Frameworks/WindowsAzureMessaging.xcframework"
+        ),
         .target(
             name: "az_notification_hub",
             dependencies: [
                 .product(name: "FlutterFramework", package: "FlutterFramework"),
-                .product(name: "WindowsAzureMessaging", package: "azure-notificationhubs-ios")
+                "WindowsAzureMessaging"
             ]
         )
     ]

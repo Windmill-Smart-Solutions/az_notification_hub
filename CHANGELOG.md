@@ -1,3 +1,7 @@
+## 1.4.2
+
+- Fix iOS SPM build on Xcode 16 by using the prebuilt WindowsAzureMessaging xcframework instead of Azure's broken source package
+
 ## 1.4.1
 
 - Add Swift Package Manager support for iOS (WindowsAzureMessaging via Azure/azure-notificationhubs-ios)
