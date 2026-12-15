@@ -1,10 +1,16 @@
-## 1.4.2
+## 2.1.0+windmill.1
 
-- Fix iOS SPM build on Xcode 16 by using the prebuilt WindowsAzureMessaging xcframework instead of Azure's broken source package
+Windmill fork of [PeterStaev/az_notification_hub](https://github.com/PeterStaev/az_notification_hub), aligned with upstream 2.1.0 (239a7e9).
 
-## 1.4.1
+- Bundle the prebuilt WindowsAzureMessaging 3.1.5 xcframework: Azure's release zip links its macOS slice into a build machine's DerivedData, which Xcode 27 refuses to extract, and Azure's Swift package does not compile
 
-- Add Swift Package Manager support for iOS (WindowsAzureMessaging via Azure/azure-notificationhubs-ios)
+## 2.1.0
+
+- Add support for UIScene
+
+## 2.0.0
+
+- Add Swift Package Manager support
 
 ## 1.4.0
 
