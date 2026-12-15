@@ -1,6 +1,9 @@
 import 'package:permission_handler/permission_handler.dart';
 
 import 'az_notification_hub_platform_interface.dart';
+import 'installation_save_error.dart';
+
+export 'installation_save_error.dart';
 
 /// The entry point for [AzureNotificationHub].
 ///
@@ -16,6 +19,10 @@ class AzureNotificationHub {
 
   /// [Stream] for message that caused the app to open.
   Stream<Map<String, dynamic>> get onMessageOpenedApp => AzureNotificationHubPlatform.onMessageOpenedApp.stream;
+
+  /// [Stream] for errors the hub returned when saving the device installation.
+  Stream<InstallationSaveError> get onInstallationSaveFailed =>
+      AzureNotificationHubPlatform.onInstallationSaveFailed.stream;
 
   /// Registers a callback to handle background messages.
   Future<void> registerBackgroundMessageHandler(BackgroundMessageHandler handler) {

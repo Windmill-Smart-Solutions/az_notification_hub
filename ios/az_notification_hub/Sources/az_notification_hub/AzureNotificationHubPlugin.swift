@@ -5,7 +5,7 @@ import Foundation
 
 let DEFAULT_TEMPLATE_NAME = "FANH DEFAULT TEMPLATE"
 
-public class AzureNotificationHubPlugin: NSObject, FlutterPlugin, MSNotificationHubDelegate, UNUserNotificationCenterDelegate, FlutterSceneLifeCycleDelegate {
+public class AzureNotificationHubPlugin: NSObject, FlutterPlugin, MSNotificationHubDelegate, MSInstallationLifecycleDelegate, UNUserNotificationCenterDelegate, FlutterSceneLifeCycleDelegate {
     private var channel: FlutterMethodChannel?
     private var notificationResponseCompletionHandler: (() -> Void)?
     private var notificationPresentationCompletionHandler: ((UNNotificationPresentationOptions) -> Void)?
@@ -112,6 +112,7 @@ public class AzureNotificationHubPlugin: NSObject, FlutterPlugin, MSNotification
         let hubName = Bundle.main.object(forInfoDictionaryKey: "NotificationHubName") as! String
 
         MSNotificationHub.setDelegate(self)
+        MSNotificationHub.setLifecycleDelegate(self)
         MSNotificationHub.start(connectionString: connectionString, hubName: hubName)
 
         result(nil)
@@ -119,11 +120,25 @@ public class AzureNotificationHubPlugin: NSObject, FlutterPlugin, MSNotification
 
     private func startHubConnectionWithHubInfo(connectionString: String, hubName: String, result: @escaping FlutterResult) {
         MSNotificationHub.setDelegate(self)
+        MSNotificationHub.setLifecycleDelegate(self)
         MSNotificationHub.start(connectionString: connectionString, hubName: hubName)
         
         result(nil)
     }
     
+    @objc(notificationHub:didFailToSaveInstallation:withError:)
+    public func notificationHub(_ notificationHub: MSNotificationHub, didFailToSave installation: MSInstallation, withError error: Error) {
+        let nsError = error as NSError
+        let arguments: [String: Any] = [
+            "type": nsError.domain,
+            "code": nsError.code,
+            "message": nsError.description,
+        ]
+        DispatchQueue.main.async { [weak self] in
+            self?.channel?.invokeMethod("AzNotificationHub.onInstallationSaveFailed", arguments: arguments)
+        }
+    }
+
     private func addTags(_ tags: [String], result: @escaping FlutterResult) {
         let success = MSNotificationHub.addTags(tags)
         result(success)

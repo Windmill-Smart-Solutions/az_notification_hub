@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'az_notification_hub_platform_interface.dart';
+import 'installation_save_error.dart';
 
 @pragma('vm:entry-point')
 void _messagingCallbackDispatcher() {
@@ -65,6 +66,10 @@ class MethodChannelAzureNotificationHub extends AzureNotificationHubPlatform {
         case 'AzNotificationHub.onMessageOpenedApp':
           AzureNotificationHubPlatform.onMessageOpenedApp
               .add(Map<String, dynamic>.from(call.arguments));
+          break;
+        case 'AzNotificationHub.onInstallationSaveFailed':
+          AzureNotificationHubPlatform.onInstallationSaveFailed
+              .add(InstallationSaveError.fromMap(call.arguments));
           break;
         case 'AzNotificationHub.onBackgroundMessage':
           // iOS only! Android uses an isolate.

@@ -5,10 +5,13 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
 import androidx.lifecycle.Observer
 import com.google.firebase.messaging.RemoteMessage
 import com.microsoft.windowsazure.messaging.notificationhubs.InstallationTemplate
 import com.microsoft.windowsazure.messaging.notificationhubs.NotificationHub
+import com.microsoft.windowsazure.messaging.notificationhubs.NotificationHubException
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -149,6 +152,7 @@ class AzureNotificationHubPlugin :
             metaData.getString("NotificationHubConnectionString")
         )
         NotificationHub.setListener(AzHubListener())
+        NotificationHub.setInstallationSaveFailureListener(::onInstallationSaveError)
 
         result.success(null)
     }
@@ -164,8 +168,21 @@ class AzureNotificationHubPlugin :
             connectionString
         )
         NotificationHub.setListener(AzHubListener())
+        NotificationHub.setInstallationSaveFailureListener(::onInstallationSaveError)
 
         result.success(null)
+    }
+
+    private fun onInstallationSaveError(error: Exception) {
+        val hubError = error as? NotificationHubException
+        val arguments = mapOf(
+            "type" to error.javaClass.name,
+            "code" to hubError?.statusCode,
+            "message" to (hubError?.responseBody ?: error.message ?: error.toString()),
+        )
+        Handler(Looper.getMainLooper()).post {
+            channel.invokeMethod("AzNotificationHub.onInstallationSaveFailed", arguments)
+        }
     }
 
     private fun addTags(tags: Collection<String>?, result: Result) {

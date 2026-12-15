@@ -3,6 +3,7 @@
 Windmill fork of [PeterStaev/az_notification_hub](https://github.com/PeterStaev/az_notification_hub), aligned with upstream 2.1.0 (239a7e9).
 
 - Bundle the prebuilt WindowsAzureMessaging 3.1.5 xcframework: Azure's release zip links its macOS slice into a build machine's DerivedData, which Xcode 27 refuses to extract, and Azure's Swift package does not compile
+- Add `onInstallationSaveFailed` with the error the hub returned when saving the installation
 
 ## 2.1.0
 

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'az_notification_hub_method_channel.dart';
+import 'installation_save_error.dart';
 
 /// The method signature for the background message handler.
 typedef BackgroundMessageHandler = Future<void> Function(
@@ -26,6 +27,10 @@ abstract class AzureNotificationHubPlatform extends PlatformInterface {
   /// [StreamController] for adding messages received while the app is in the foreground.
   static final StreamController<Map<String, dynamic>> onMessage =
       StreamController<Map<String, dynamic>>.broadcast();
+
+  /// [StreamController] for adding errors the hub returned when saving the installation.
+  static final StreamController<InstallationSaveError> onInstallationSaveFailed =
+      StreamController<InstallationSaveError>.broadcast();
 
   /// [StreamController] for adding message that caused the app to open.
   static final StreamController<Map<String, dynamic>> onMessageOpenedApp =
